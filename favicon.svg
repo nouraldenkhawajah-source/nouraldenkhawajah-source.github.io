@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#08090c"/>
+  <polygon points="0,0 54,0 64,10 64,64 10,64 0,54" fill="#12151c" stroke="#c93914" stroke-width="3"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="30" fill="#f4f3ee">N<tspan fill="#e0461e">K</tspan></text>
+</svg>

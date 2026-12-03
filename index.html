@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nour Khawajah — RACER, SKYBOUND, LIFE6 Latest &amp; LIFE 1</title>
+  <meta name="description" content="Play RACER 3D Formula Racing free in your browser, download SKYBOUND and LIFE6 Latest for macOS, and follow LIFE 1 by Nour Khawajah." />
+  <link rel="canonical" href="https://nouraldenkhawajah-source.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#08090c" />
+
+  <meta property="og:title" content="Nour Khawajah — Independent Games" />
+  <meta property="og:description" content="Play RACER free in 3D WebGL and download SKYBOUND &amp; LIFE6 Latest for macOS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nouraldenkhawajah-source.github.io/" />
+  <meta property="og:image" content="https://nouraldenkhawajah-source.github.io/assets/images/racer-grid-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nour Khawajah — RACER, SKYBOUND, LIFE6 Latest &amp; LIFE 1" />
+  <meta name="twitter:description" content="Play RACER 3D Formula Racing free in your browser or download SKYBOUND &amp; LIFE6 Latest for macOS." />
+  <meta name="twitter:image" content="https://nouraldenkhawajah-source.github.io/assets/images/racer-grid-hero.jpg" />
+
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/racer-grid-hero-520.webp 520w, assets/images/racer-grid-hero-800.webp 800w, assets/images/racer-grid-hero.webp 1376w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Nour Khawajah — Independent Games",
+    "url": "https://nouraldenkhawajah-source.github.io/",
+    "author": { "@type": "Person", "name": "Nour Khawajah" },
+    "description": "Play RACER 3D Formula Racing free in your browser and download SKYBOUND & LIFE6 Latest for macOS."
+  }
+  </script>
+</head>
+<body data-page="portfolio">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Persistent Top Work-in-Progress & Bug Report Strip -->
+  <div class="wip-top-bar" role="region" aria-label="Work in progress and bug report">
+    <div class="wrap wip-top-inner">
+      <div class="wip-top-status">
+        <span class="wip-pulse-dot" aria-hidden="true"></span>
+        <strong>Work in Progress</strong>
+        <span class="wip-hide-sm">· Active development — help improve the games</span>
+      </div>
+      <div class="wip-top-actions">
+        <button type="button" class="wip-top-btn" data-open-feedback="bug">Report Bug</button>
+        <button type="button" class="wip-top-btn ghost" data-open-feedback="suggestion">Idea</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Studio Header (Zero Login/Sign Up on Portfolio — Game Only) -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand" aria-label="NOUR K. — Home">NOUR <span class="brand-accent">K.</span></a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#projects" class="active">Projects</a>
+        <a href="download.html">Downloads</a>
+        <a href="#ai">Built With</a>
+      </nav>
+
+      <div class="header-cta">
+        <a href="racer.html#race" class="btn btn-primary btn-sm">Play RACER</a>
+        <button type="button" class="menu-toggle" id="menuOpenBtn" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation" aria-hidden="true" inert>
+    <button type="button" class="mobile-nav-close" id="menuCloseBtn" aria-label="Close navigation menu">&times;</button>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="download.html" class="mobile-link">Downloads</a>
+    <a href="#ai" class="mobile-link">Built With</a>
+    <div class="mobile-nav-actions">
+      <a href="racer.html#race" class="btn btn-primary">Play RACER Free</a>
+      <button type="button" class="btn btn-outline" data-open-feedback="bug">Report Bug</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ====================================================================
+         FULL-BLEED CINEMATIC HERO + INTERACTIVE 4-WORLD REEL BAR
+         ==================================================================== -->
+    <section class="hero-cinema" id="home" aria-label="Hero showcase">
+      <div class="hero-backdrop-wrap" id="heroBackdropWrap" aria-hidden="true">
+        <div class="hero-slide is-active" data-slide="0">
+          <picture>
+            <source type="image/webp" srcset="assets/images/racer-grid-hero-520.webp 520w, assets/images/racer-grid-hero-800.webp 800w, assets/images/racer-grid-hero.webp 1376w" sizes="100vw" />
+            <img src="assets/images/racer-grid-hero.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="sync" />
+          </picture>
+        </div>
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="hero-content">
+          <h1 class="hero-title">NOUR <span>KHAWAJAH</span></h1>
+          <p class="hero-tagline">Independent games built with AI.</p>
+          <div class="hero-actions">
+            <a href="racer.html#race" class="btn btn-primary btn-lg">Play RACER Free</a>
+            <a href="#projects" class="btn btn-outline btn-lg">See Projects</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive World Reel Switcher -->
+      <div class="hero-reel-bar" id="heroReelBar">
+        <div class="wrap">
+          <div class="hero-reel-grid" role="tablist" aria-label="Preview game worlds">
+            <button type="button" class="hero-reel-btn active" role="tab" aria-selected="true"
+              data-webp-800="assets/images/racer-grid-hero-800.webp"
+              data-webp-full="assets/images/racer-grid-hero.webp"
+              data-jpg="assets/images/racer-grid-hero.jpg" data-w="1376" data-h="768">
+              <span class="reel-index">01</span>
+              <span class="reel-name">RACER</span>
+            </button>
+            <button type="button" class="hero-reel-btn" role="tab" aria-selected="false"
+              data-webp-800="assets/images/skybound-hero-800.webp"
+              data-webp-full="assets/images/skybound-hero.webp"
+              data-jpg="assets/images/skybound-hero.jpg" data-w="1376" data-h="768">
+              <span class="reel-index">02</span>
+              <span class="reel-name">SKYBOUND</span>
+            </button>
+            <button type="button" class="hero-reel-btn" role="tab" aria-selected="false"
+              data-webp-800="assets/images/life6-hero-800.webp"
+              data-webp-full="assets/images/life6-hero.webp"
+              data-jpg="assets/images/life6-hero.jpg" data-w="1440" data-h="810">
+              <span class="reel-index">03</span>
+              <span class="reel-name">LIFE6 Latest</span>
+            </button>
+            <button type="button" class="hero-reel-btn" role="tab" aria-selected="false"
+              data-webp-800="assets/images/life1-openworld-hero-800.webp"
+              data-webp-full="assets/images/life1-openworld-hero.webp"
+              data-jpg="assets/images/life1-openworld-hero.jpg" data-w="1376" data-h="768">
+              <span class="reel-index">04</span>
+              <span class="reel-name">LIFE 1</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROJECTS — CLEAN CINEMATIC SHOWCASE (Zero Image Text, Zero Clutter)
+         ==================================================================== -->
+    <section class="section section-alt" id="projects">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <h2 class="display-title">Projects</h2>
+        </div>
+
+        <div class="projects-stack">
+          <!-- 1. RACER -->
+          <article class="project-showcase reveal" id="racer">
+            <div class="project-media mask-reveal">
+              <picture>
+                <source type="image/webp" srcset="assets/images/racer-grid-hero-800.webp 800w, assets/images/racer-grid-hero.webp 1376w" sizes="(max-width: 1080px) 100vw, 58vw" />
+                <img src="assets/images/racer-grid-hero.jpg" alt="RACER 3D Formula racing starting grid" width="1376" height="768" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+
+            <div class="project-body">
+              <span class="made-by-badge gemini">
+                <img src="assets/logos/gemini.svg" alt="" width="15" height="15" />
+                Made by Gemini 4 Neon
+              </span>
+
+              <h3 class="project-title">RACER</h3>
+
+              <p class="project-desc">
+                Free 3D open-wheel Formula racing in your browser with bots, multiplayer rooms, active DRS, and five original teams.
+              </p>
+
+              <div class="project-actions">
+                <a href="racer.html#race" class="btn btn-primary btn-lg">Play RACER</a>
+                <a href="racer.html" class="btn btn-outline btn-lg">Explore RACER</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. SKYBOUND -->
+          <article class="project-showcase reverse reveal" id="skybound">
+            <div class="project-media mask-reveal">
+              <picture>
+                <source type="image/webp" srcset="assets/images/skybound-hero-800.webp 800w, assets/images/skybound-hero.webp 1376w" sizes="(max-width: 1080px) 100vw, 58vw" />
+                <img src="assets/images/skybound-hero.jpg" alt="SKYBOUND commercial airliner over coastal airport and city" width="1376" height="768" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+
+            <div class="project-body">
+              <span class="made-by-badge codex">
+                <img src="assets/logos/openai.svg" alt="" width="15" height="15" />
+                Made by Codex 6.1 SOL
+              </span>
+
+              <h3 class="project-title">SKYBOUND</h3>
+
+              <p class="project-desc">
+                Flight life simulator and open world. Fly a full commercial airliner, walk the cabin and airport, or drive to your villa.
+              </p>
+
+              <div class="project-actions">
+                <a href="https://github.com/nouraldenkhawajah-source/nouraldenkhawajah-source.github.io/releases/download/v1.0.0/SKYBOUND-macOS.zip" rel="noopener" class="btn btn-primary btn-lg">Download SKYBOUND (835 MB)</a>
+                <a href="download.html#skybound" class="btn btn-outline btn-lg">SKYBOUND Guide</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. LIFE6 Latest -->
+          <article class="project-showcase reveal" id="life6">
+            <div class="project-media mask-reveal">
+              <picture>
+                <source type="image/webp" srcset="assets/images/life6-hero-800.webp 800w, assets/images/life6-hero.webp 1440w" sizes="(max-width: 1080px) 100vw, 58vw" />
+                <img src="assets/images/life6-hero.jpg" alt="LIFE6 Latest flight and open-world cover art" width="1440" height="810" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+
+            <div class="project-body">
+              <span class="made-by-badge claude">
+                <img src="assets/logos/claude.svg" alt="" width="15" height="15" />
+                Made by Claude Opus 5.5
+              </span>
+
+              <h3 class="project-title">LIFE6 Latest</h3>
+
+              <p class="project-desc">
+                Flight life simulator and coastal open world with a walkable 168-seat airliner, two airports, villa, and vehicles.
+              </p>
+
+              <div class="project-actions">
+                <a href="https://github.com/nouraldenkhawajah-source/nouraldenkhawajah-source.github.io/releases/download/v1.0.0/LIFE6-Latest-macOS.zip" rel="noopener" class="btn btn-primary btn-lg">Download LIFE6 Latest (386 MB)</a>
+                <a href="download.html#life6" class="btn btn-outline btn-lg">LIFE6 Guide</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. LIFE 1 -->
+          <article class="project-showcase reverse reveal" id="life1">
+            <div class="project-media mask-reveal">
+              <picture>
+                <source type="image/webp" srcset="assets/images/life1-openworld-hero-800.webp 800w, assets/images/life1-openworld-hero.webp 1376w" sizes="(max-width: 1080px) 100vw, 58vw" />
+                <img src="assets/images/life1-openworld-hero.jpg" alt="LIFE 1 open-world protagonist, cliffside villa, and supercars" width="1376" height="768" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+
+            <div class="project-body">
+              <span class="made-by-badge">Coming Soon</span>
+
+              <h3 class="project-title">LIFE 1</h3>
+
+              <p class="project-desc">
+                Upcoming open-world game with a playable character on foot, supercars, a private cliffside villa, and a coastal city.
+              </p>
+
+              <div class="project-actions">
+                <button type="button" class="btn btn-light btn-lg" data-open-feedback="suggestion" data-feedback-area="LIFE 1">Suggest Ideas</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BUILT WITH — APPS ONLY (Official Logos, Zero Model Names)
+         ==================================================================== -->
+    <section class="section" id="ai">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <h2 class="display-title">Built With</h2>
+        </div>
+
+        <div class="apps-grid reveal">
+          <div class="app-tile">
+            <img src="assets/logos/claude.svg" alt="Claude logo" width="34" height="34" loading="lazy" decoding="async" />
+            <strong>Claude</strong>
+          </div>
+          <div class="app-tile">
+            <img src="assets/logos/gemini.svg" alt="Gemini logo" width="34" height="34" loading="lazy" decoding="async" />
+            <strong>Gemini</strong>
+          </div>
+          <div class="app-tile">
+            <img src="assets/logos/openai.svg" alt="OpenAI logo" width="34" height="34" loading="lazy" decoding="async" />
+            <strong>OpenAI</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean, Simple, Legally Complete Footer -->
+  <footer class="site-footer" id="legal">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#home" class="brand" style="font-size:1.6rem">NOUR <span class="brand-accent">K.</span></a>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Games</h2>
+          <ul>
+            <li><a href="racer.html#race">Play RACER</a></li>
+            <li><a href="download.html#skybound">Download SKYBOUND</a></li>
+            <li><a href="download.html#life6">Download LIFE6 Latest</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Feedback</h2>
+          <ul>
+            <li><button type="button" data-open-feedback="bug">Report a Bug</button></li>
+            <li><button type="button" data-open-feedback="suggestion">Suggest Idea</button></li>
+            <li><a href="mailto:contact@nourkhawajah.dev">contact@nourkhawajah.dev</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Legal</h2>
+          <ul>
+            <li><button type="button" data-legal="privacy">Privacy</button></li>
+            <li><button type="button" data-legal="terms">Terms &amp; EULA</button></li>
+            <li><button type="button" data-legal="copyright">Copyright &amp; Licenses</button></li>
+            <li><button type="button" data-legal="cookies">Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Nour Khawajah. All rights reserved.</span>
+        <span>Independent projects · Not affiliated with FIA, Formula One, any airline, carmaker, or AI vendor.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 2-Column Legal Center Modal -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" aria-hidden="true" inert>
+    <div class="modal-dialog legal-dialog">
+      <div class="modal-head">
+        <h2 id="legalModalTitle">Privacy Policy</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close legal reader">&times;</button>
+      </div>
+      <div class="legal-grid">
+        <aside class="legal-tabs" id="legalTabs" aria-label="Legal documents"></aside>
+        <div class="legal-pane">
+          <div id="legalUpdated" class="legal-updated"></div>
+          <div id="legalBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bug Report & Suggestion Modal -->
+  <div class="modal-backdrop" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle" aria-hidden="true" inert>
+    <div class="modal-dialog" style="max-width:560px">
+      <div class="modal-head">
+        <h2 id="fbModalTitle">Report a Bug</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close form">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-strip" id="fbModeTabs" style="margin-bottom:18px" role="group" aria-label="Feedback type">
+          <button type="button" class="active" data-mode="bug">Report a Bug</button>
+          <button type="button" data-mode="suggestion">Suggest Idea</button>
+        </div>
+        <form id="feedbackForm" class="form-stack" novalidate>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fbArea">Game / Topic</label>
+              <select id="fbArea">
+                <option>RACER</option>
+                <option>SKYBOUND</option>
+                <option>LIFE6 Latest</option>
+                <option>LIFE 1</option>
+                <option>Website</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fbEmail">Email (Optional)</label>
+              <input type="email" id="fbEmail" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fbSummary">Summary *</label>
+            <input type="text" id="fbSummary" placeholder="Short summary..." required />
+            <span class="field-err" id="errFbSummary"></span>
+          </div>
+          <div class="field">
+            <label for="fbDetails">Details *</label>
+            <textarea id="fbDetails" rows="4" placeholder="Describe the bug or idea..." required></textarea>
+            <span class="field-err" id="errFbDetails"></span>
+          </div>
+          <button type="submit" class="btn btn-primary" id="fbSubmitBtn">Submit Bug Report</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal GDPR Cookie Notice -->
+  <aside class="cookie-bar" id="cookieBar" role="region" aria-label="Cookie Preferences">
+    <p>
+      <strong>Cookies:</strong> Essential storage only. Zero ad trackers.
+      <button type="button" class="text-link" data-legal="privacy">Privacy</button>
+    </p>
+    <div class="cookie-bar-actions">
+      <button type="button" class="btn btn-light btn-sm" id="cookieAcceptBtn">OK</button>
+      <button type="button" class="btn btn-outline btn-sm" id="cookieEssentialBtn">Essential Only</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js?v=5"></script>
+</body>
+</html>
