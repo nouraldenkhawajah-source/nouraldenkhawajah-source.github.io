@@ -1,11 +1,4 @@
-import {
-  FORMULA_TEAMS,
-  RACING_MEDIA,
-  SYSTEM_REQS,
-  DOWNLOAD_FAQS,
-  LEGAL_DOCS,
-} from './data.js';
-
+import { FORMULA_TEAMS, RACING_MEDIA, LEGAL_DOCS } from './data.js';
 import {
   getCurrentUser,
   signUpUser,
@@ -16,9 +9,9 @@ import {
   formatLapMs,
 } from './auth.js';
 
-const STORAGE_COOKIE = 'nk_life1_cookie_v4';
-const STORAGE_FEEDBACK = 'nk_life1_feedback_v3';
-const STORAGE_UNIT = 'nk_life1_unit_v1';
+const STORAGE_COOKIE = 'nk_racer_cookie_v1';
+const STORAGE_FEEDBACK = 'nk_racer_feedback_v1';
+const STORAGE_UNIT = 'nk_racer_unit_v1';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -46,7 +39,7 @@ function notifyGameAuthChanged() {
 }
 
 /* ==========================================================================
-   Shared Modal Shell with Accessible Focus Restoration
+   Accessible Modal Shell
    ========================================================================== */
 function openModal(selector) {
   if (!document.querySelector('.modal-backdrop.open')) {
@@ -63,9 +56,7 @@ function openModal(selector) {
   m.classList.add('open');
   m.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-
-  const closeBtn = m.querySelector('[data-close-modal]');
-  closeBtn?.focus({ preventScroll: true });
+  m.querySelector('[data-close-modal]')?.focus({ preventScroll: true });
 }
 
 function closeModals() {
@@ -84,7 +75,6 @@ function closeModals() {
     openModal(target);
     return;
   }
-
   if (hadOpen && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
     lastFocusedEl.focus({ preventScroll: true });
     lastFocusedEl = null;
@@ -104,7 +94,7 @@ function initModalShell() {
 }
 
 /* ==========================================================================
-   Interactive Hero World Reel (Rockstar / Call of Duty Inspired, Lazy-Loaded)
+   Hero Scene Switcher (Starting Grid <-> Wet-Track Duel, Lazy-Loaded)
    ========================================================================== */
 function initHeroReel() {
   const reelBar = $('#heroReelBar');
@@ -112,7 +102,7 @@ function initHeroReel() {
   if (!reelBar || !backdropWrap) return;
 
   const buttons = $$('.hero-reel-btn', reelBar);
-  if (!buttons.length) return;
+  if (buttons.length < 2) return;
 
   const slides = new Map();
   const initialSlide = backdropWrap.querySelector('.hero-slide[data-slide="0"]');
@@ -126,20 +116,16 @@ function initHeroReel() {
     if (slides.has(idx)) return slides.get(idx);
     const btn = buttons[idx];
     if (!btn) return null;
-
-    const webp800 = btn.dataset.webp800;
-    const webpFull = btn.dataset.webpFull;
-    const jpgFallback = btn.dataset.jpg;
-    const width = btn.dataset.w || '1376';
-    const height = btn.dataset.h || '768';
-
     const slide = document.createElement('div');
     slide.className = 'hero-slide';
     slide.dataset.slide = String(idx);
+    const w800 = btn.getAttribute('data-webp-800');
+    const wFull = btn.getAttribute('data-webp-full');
+    const jpg = btn.getAttribute('data-jpg');
     slide.innerHTML = `
       <picture>
-        <source type="image/webp" srcset="${webp800} 800w, ${webpFull} ${width}w" sizes="100vw" />
-        <img src="${jpgFallback}" alt="" width="${width}" height="${height}" decoding="async" />
+        <source type="image/webp" srcset="${w800} 800w, ${wFull} 1376w" sizes="100vw" />
+        <img src="${jpg}" alt="" width="1376" height="768" decoding="async" />
       </picture>
     `;
     backdropWrap.appendChild(slide);
@@ -149,10 +135,8 @@ function initHeroReel() {
 
   const activate = (idx, restartAuto = false) => {
     const nextIdx = (idx + buttons.length) % buttons.length;
-    const nextSlide = ensureSlide(nextIdx);
-    if (!nextSlide) return;
+    if (!ensureSlide(nextIdx)) return;
 
-    // Trigger transition cleanly on freshly appended slides
     requestAnimationFrame(() => {
       slides.forEach((el, key) => el.classList.toggle('is-active', key === nextIdx));
     });
@@ -162,9 +146,7 @@ function initHeroReel() {
       btn.classList.remove('active');
       btn.setAttribute('aria-selected', String(isCurrent));
       if (isCurrent) {
-        // Force reflow so the top progress hairline restarts smoothly
-        void btn.offsetWidth;
-        btn.classList.add('active');
+        requestAnimationFrame(() => btn.classList.add('active'));
       }
     });
 
@@ -188,25 +170,12 @@ function initHeroReel() {
     }, 6500);
   };
 
-  buttons.forEach((btn, i) => {
-    btn.addEventListener('click', () => {
-      activate(i, true);
-    });
-  });
-
+  buttons.forEach((btn, i) => btn.addEventListener('click', () => activate(i, true)));
   reelBar.addEventListener('mouseenter', () => {
     clearAuto();
     reelBar.classList.add('is-paused');
   });
-  reelBar.addEventListener('mouseleave', () => {
-    scheduleNext();
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clearAuto();
-    else scheduleNext();
-  });
-
+  reelBar.addEventListener('mouseleave', scheduleNext);
   scheduleNext();
 }
 
@@ -224,7 +193,7 @@ function initNavigation() {
     mobileNav.classList.remove('open');
     mobileNav.setAttribute('aria-hidden', 'true');
     mobileNav.inert = true;
-    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    openBtn?.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   };
 
@@ -243,37 +212,32 @@ function initNavigation() {
   $$('.mobile-link').forEach((a) => a.addEventListener('click', closeMenu));
 
   if (!header) return;
-
   const navLinks = $$('.primary-nav a[href^="#"]');
   const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
-  const solidAlways = header.classList.contains('solid-always');
-
-  let ticking = false;
   const scrollBar = $('#scrollProgressBar');
   const heroBg = $('#heroBackdropWrap');
   const reduced = prefersReducedMotion();
 
+  let ticking = false;
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       const y = window.scrollY;
-      if (!solidAlways) header.classList.toggle('scrolled', y > 36);
+      header.classList.toggle('scrolled', y > 36);
 
       if (scrollBar) {
         const docH = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
         scrollBar.style.transform = `scaleX(${pct.toFixed(4)})`;
       }
-
       if (heroBg && !reduced && y < window.innerHeight * 1.4) {
         heroBg.style.transform = `translate3d(0, ${(y * 0.2).toFixed(1)}px, 0)`;
       }
-
       if (sections.length) {
         let activeId = sections[0].id;
         for (const sec of sections) {
-          if (y >= sec.offsetTop - 220) activeId = sec.id;
+          if (y >= sec.offsetTop - 240) activeId = sec.id;
         }
         navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
       }
@@ -286,7 +250,7 @@ function initNavigation() {
 }
 
 function initScrollReveals() {
-  const targets = $$('.reveal, .mask-reveal');
+  const targets = $$('.reveal');
   if (!targets.length) return;
   if (prefersReducedMotion()) {
     targets.forEach((el) => el.classList.add('is-visible'));
@@ -307,12 +271,9 @@ function initScrollReveals() {
 }
 
 /* ==========================================================================
-   Game-Only Driver Account (Active ONLY on racer.html — NOT on index.html)
+   Driver Account Auth (Synced Directly with 3D RACER)
    ========================================================================== */
 function syncAuthUI() {
-  const authModal = $('#authModal');
-  if (!authModal) return;
-
   const user = getCurrentUser();
   const navBtn = $('#navAuthBtn');
   const mobileBtn = $('#mobileAuthBtn');
@@ -325,7 +286,6 @@ function syncAuthUI() {
     $$('footer [data-open-auth]').forEach((b) => (b.textContent = `Driver Profile (@${user.handle})`));
     if (guestView) guestView.style.display = 'none';
     if (profileView) profileView.style.display = 'block';
-
     $('#authModalTitle') && ($('#authModalTitle').textContent = 'Driver Profile');
     $('#profName') && ($('#profName').textContent = user.fullName);
     $('#profHandleEmail') && ($('#profHandleEmail').textContent = `@${user.handle} · ${user.email}`);
@@ -397,10 +357,8 @@ function initAuth() {
     e.preventDefault();
     const errEl = $('#signupErr');
     errEl.textContent = '';
-
     const pass = $('#suPass').value;
-    const pass2 = $('#suPass2').value;
-    if (pass !== pass2) {
+    if (pass !== $('#suPass2').value) {
       errEl.textContent = 'Passwords do not match.';
       return;
     }
@@ -408,7 +366,6 @@ function initAuth() {
       errEl.textContent = 'Please confirm age (13+) and accept the Terms, Privacy Policy & Copyright Rules.';
       return;
     }
-
     try {
       const user = await signUpUser({
         fullName: $('#suName').value,
@@ -434,11 +391,9 @@ function initAuth() {
     closeModals();
     showToast('Signed out.');
   });
-
   $('#exportAccountBtn')?.addEventListener('click', () => {
     if (exportUserDataJson()) showToast('Account data exported (.json).');
   });
-
   $('#deleteAccountBtn')?.addEventListener('click', () => {
     if (deleteCurrentUserAccount()) {
       syncAuthUI();
@@ -452,39 +407,50 @@ function initAuth() {
 }
 
 /* ==========================================================================
-   RACER Game Page (3D Viewport, 5 Formula Teams Showroom, Media Gallery)
+   3D Formula Racing Stage (Fast Click-to-Launch + Mode/Car Bridge + Showroom)
    ========================================================================== */
-function initRacerGamePage() {
-  if (document.body.dataset.page !== 'game') return;
-
-  const gameFrame = $('#gpGameFrame');
+function initFormulaGame() {
   const stageEl = $('#gp3dStage');
+  const launchPoster = $('#gpLaunchPoster');
   const modeTabs = $('#gpModeTabs');
   const mpLobbyPanel = $('#mpLobbyPanel');
   const mpRoomInput = $('#mpRoomInput');
   const mpLobbyStatus = $('#mpLobbyStatus');
   const popoutLink = $('#gpPopoutLink');
+  const fpsPill = $('#gpFpsPill');
 
   let activeCarIdx = 0;
   let paintIdx = 0;
   let activeMode = 'quick_race';
   let activeRoomCode = '';
   let unit = localStorage.getItem(STORAGE_UNIT) === 'mph' ? 'mph' : 'kmh';
+  let gameFrame = null;
+  let pendingMsg = null;
+  let fpsStarted = false;
 
-  const sendTo3DGame = (payload) => {
-    if (!gameFrame || !gameFrame.contentWindow) return;
-    gameFrame.contentWindow.postMessage(payload, '*');
-    try {
-      gameFrame.focus();
-    } catch {
-      // ignore focus restrictions
-    }
+  const startFpsCounter = () => {
+    if (fpsStarted || !fpsPill) return;
+    fpsStarted = true;
+    fpsPill.classList.add('active');
+    let frames = 0;
+    let last = performance.now();
+    const tick = (now) => {
+      frames += 1;
+      if (now - last >= 1000) {
+        const fps = Math.round((frames * 1000) / (now - last));
+        fpsPill.textContent = `${fps} FPS · 3D LIVE`;
+        frames = 0;
+        last = now;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   };
 
-  const syncPopoutHref = () => {
-    if (!popoutLink) return;
+  const buildGameUrl = (embedded = true) => {
     const car = FORMULA_TEAMS[activeCarIdx];
     const params = new URLSearchParams();
+    if (embedded) params.set('embedded', '1');
     params.set('car', car.gameId);
     if (activeMode === 'garage') {
       params.set('screen', 'garage');
@@ -492,8 +458,73 @@ function initRacerGamePage() {
       params.set('mode', activeMode);
       if (activeMode === 'multiplayer' && activeRoomCode) params.set('room', activeRoomCode);
     }
-    popoutLink.href = `game/index.html?${params.toString()}`;
+    return `game/index.html?${params.toString()}`;
   };
+
+  const syncPopoutHref = () => {
+    if (popoutLink) popoutLink.href = buildGameUrl(false);
+  };
+
+  const ensure3DMounted = (initialPayload = null) => {
+    if (gameFrame) {
+      if (initialPayload && gameFrame.contentWindow) {
+        gameFrame.contentWindow.postMessage(initialPayload, '*');
+        try {
+          gameFrame.focus();
+        } catch {
+          // ignore
+        }
+      }
+      return;
+    }
+
+    pendingMsg = initialPayload;
+    if (launchPoster) launchPoster.style.display = 'none';
+
+    const iframe = document.createElement('iframe');
+    iframe.id = 'gpGameFrame';
+    iframe.className = 'gp-3d-frame';
+    iframe.src = buildGameUrl(true);
+    iframe.title = 'RACER 3D Formula Racing Game';
+    iframe.allow = 'fullscreen; autoplay; gamepad; pointer-lock';
+    iframe.allowFullscreen = true;
+
+    iframe.addEventListener('load', () => {
+      startFpsCounter();
+      if (pendingMsg && iframe.contentWindow) {
+        setTimeout(() => {
+          iframe.contentWindow?.postMessage(pendingMsg, '*');
+          pendingMsg = null;
+        }, 250);
+      }
+      try {
+        iframe.focus();
+      } catch {
+        // ignore
+      }
+    });
+
+    stageEl?.appendChild(iframe);
+    gameFrame = iframe;
+  };
+
+  const sendTo3DGame = (payload) => {
+    ensure3DMounted(payload);
+  };
+
+  // Launch buttons (Hero Play, Nav Play, Stage Launch Poster)
+  $$('[data-launch-racer]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      $('#race')?.scrollIntoView({ behavior: 'smooth' });
+      ensure3DMounted();
+    });
+  });
+
+  // Auto-mount if URL explicitly lands on #race
+  if (window.location.hash === '#race') {
+    ensure3DMounted();
+  }
 
   window.addEventListener('message', (ev) => {
     if (!ev.data) return;
@@ -506,6 +537,7 @@ function initRacerGamePage() {
   });
 
   $('#gpFullscreenBtn')?.addEventListener('click', () => {
+    ensure3DMounted();
     const target = stageEl || gameFrame;
     if (!target) return;
     if (document.fullscreenElement) {
@@ -520,13 +552,11 @@ function initRacerGamePage() {
   const activateModeTab = (mode, autoLaunch = true) => {
     activeMode = mode;
     $$('button[data-gp-mode]', modeTabs || document).forEach((b) => {
-      const isActive = b.dataset.gpMode === mode;
-      b.classList.toggle('active', isActive);
-      b.setAttribute('aria-pressed', String(isActive));
+      const active = b.dataset.gpMode === mode;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
     });
-    if (mpLobbyPanel) {
-      mpLobbyPanel.style.display = mode === 'multiplayer' ? 'flex' : 'none';
-    }
+    if (mpLobbyPanel) mpLobbyPanel.style.display = mode === 'multiplayer' ? 'flex' : 'none';
     syncPopoutHref();
     if (!autoLaunch) return;
 
@@ -540,8 +570,7 @@ function initRacerGamePage() {
 
   modeTabs?.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-gp-mode]');
-    if (!btn) return;
-    activateModeTab(btn.dataset.gpMode, true);
+    if (btn) activateModeTab(btn.dataset.gpMode, true);
   });
 
   const genRoomCode = () => `GP-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -576,9 +605,7 @@ function initRacerGamePage() {
       car: FORMULA_TEAMS[activeCarIdx].gameId,
       room: activeRoomCode,
     });
-    if (mpLobbyStatus) {
-      mpLobbyStatus.textContent = `Joined 3D Room ${activeRoomCode}. Both tabs sync live at 60 FPS.`;
-    }
+    if (mpLobbyStatus) mpLobbyStatus.textContent = `Joined 3D Room ${activeRoomCode}. Both tabs sync live at 60 FPS.`;
     showToast(`Joined 3D Room ${activeRoomCode}!`);
   });
 
@@ -601,6 +628,7 @@ function initRacerGamePage() {
     showToast(`Opened 2nd racer tab in Room ${code}!`);
   });
 
+  // 5 Formula Teams Quick Pills & Showroom
   const gpCarPills = $('#gpCarPills');
   const strip = $('#carStrip');
   const unitTabs = $('#unitTabs');
@@ -617,7 +645,7 @@ function initRacerGamePage() {
     activeCarIdx = (idx + FORMULA_TEAMS.length) % FORMULA_TEAMS.length;
     paintIdx = 0;
     syncPopoutHref();
-    if (notifyGame) {
+    if (notifyGame && gameFrame) {
       sendTo3DGame({ type: 'life1-select-car', car: FORMULA_TEAMS[activeCarIdx].gameId });
     }
     renderCarPills();
@@ -635,7 +663,7 @@ function initRacerGamePage() {
       img.style.opacity = '0.28';
       setTimeout(() => {
         img.src = v.image;
-        img.alt = `${v.name} open-wheel Formula team`;
+        img.alt = `${v.name} open-wheel Formula car`;
         img.style.opacity = '1';
       }, 120);
     }
@@ -691,32 +719,32 @@ function initRacerGamePage() {
 
   gpCarPills?.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-car-idx]');
-    if (b) selectFormulaTeam(Number(b.dataset.carIdx), true);
+    if (b) {
+      selectFormulaTeam(Number(b.dataset.carIdx), true);
+      ensure3DMounted({ type: 'life1-select-car', car: FORMULA_TEAMS[activeCarIdx].gameId });
+    }
   });
-
   strip?.addEventListener('click', (e) => {
     const tile = e.target.closest('.car-tile');
     if (tile) selectFormulaTeam(Number(tile.dataset.car), true);
   });
-
   $('#carSwatches')?.addEventListener('click', (e) => {
     const sw = e.target.closest('.swatch');
     if (!sw) return;
     paintIdx = Number(sw.dataset.paint);
     renderShowroom();
   });
-
   $('#carPrevBtn')?.addEventListener('click', () => selectFormulaTeam(activeCarIdx - 1, true));
   $('#carNextBtn')?.addEventListener('click', () => selectFormulaTeam(activeCarIdx + 1, true));
   $('#driveSelectedBtn')?.addEventListener('click', () => {
     const v = FORMULA_TEAMS[activeCarIdx];
+    $('#race')?.scrollIntoView({ behavior: 'smooth' });
     sendTo3DGame({
       type: 'life1-launch-mode',
       mode: activeMode === 'garage' ? 'quick_race' : activeMode,
       car: v.gameId,
       room: activeRoomCode || undefined,
     });
-    $('#race')?.scrollIntoView({ behavior: 'smooth' });
     showToast(`${v.name} loaded onto the 3D circuit!`);
   });
 
@@ -809,32 +837,11 @@ function initRacerGamePage() {
 }
 
 /* ==========================================================================
-   Downloads Page Hydration
-   ========================================================================== */
-function initDownloadPage() {
-  if (document.body.dataset.page !== 'download') return;
-  const renderRows = (rows) =>
-    rows.map(([k, v]) => `<div class="req-row"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-  $('#browserReqs') && ($('#browserReqs').innerHTML = renderRows(SYSTEM_REQS.browser));
-  $('#desktopReqs') && ($('#desktopReqs').innerHTML = renderRows(SYSTEM_REQS.desktop));
-  $('#dlFaqGrid') &&
-    ($('#dlFaqGrid').innerHTML = DOWNLOAD_FAQS.map(
-      (f, i) => `
-        <details class="faq-item" ${i === 0 ? 'open' : ''}>
-          <summary>${f.q}</summary>
-          <div class="faq-body">${f.a}</div>
-        </details>
-      `
-    ).join(''));
-}
-
-/* ==========================================================================
-   Shared 2-Column Legal Center, Bug Report Modal & Cookie Consent
+   Legal Center, Feedback Form & Cookie Notice
    ========================================================================== */
 function initLegalReader() {
   const tabs = $('#legalTabs');
   if (!tabs) return;
-
   tabs.innerHTML = Object.entries(LEGAL_DOCS)
     .map(([key, doc]) => `<button type="button" class="legal-tab" data-doc="${key}">${doc.tab}</button>`)
     .join('');
@@ -889,10 +896,6 @@ function initFeedbackModal() {
     if (!b) return;
     returnModalAfterLegal = null;
     setMode(b.dataset.openFeedback);
-    if (b.dataset.feedbackArea && $('#fbArea')) {
-      const opt = [...$('#fbArea').options].find((o) => o.textContent.includes(b.dataset.feedbackArea));
-      if (opt) $('#fbArea').value = opt.value;
-    }
     openModal('#feedbackModal');
   });
 
@@ -902,7 +905,6 @@ function initFeedbackModal() {
     const details = $('#fbDetails').value.trim();
     $('#errFbSummary').textContent = '';
     $('#errFbDetails').textContent = '';
-
     let ok = true;
     if (summary.length < 3) {
       $('#errFbSummary').textContent = 'Enter a brief summary.';
@@ -919,15 +921,13 @@ function initFeedbackModal() {
     list.push({
       id,
       mode,
-      area: $('#fbArea')?.value || 'General',
+      area: $('#fbArea')?.value || 'Formula Racing',
       email: $('#fbEmail')?.value.trim() || '',
       summary,
       details,
-      page: window.location.pathname,
       at: new Date().toISOString(),
     });
     localStorage.setItem(STORAGE_FEEDBACK, JSON.stringify(list));
-
     form.reset();
     closeModals();
     showToast(`Submitted (${id}) — thank you!`);
@@ -937,17 +937,12 @@ function initFeedbackModal() {
 function initCookieBar() {
   const bar = $('#cookieBar');
   if (!bar) return;
-
-  const setBarVisible = (visible) => {
-    bar.classList.toggle('visible', visible);
-  };
-
   if (!localStorage.getItem(STORAGE_COOKIE)) {
-    setTimeout(() => setBarVisible(true), 900);
+    setTimeout(() => bar.classList.add('visible'), 900);
   }
   const save = (val, msg) => {
     localStorage.setItem(STORAGE_COOKIE, val);
-    setBarVisible(false);
+    bar.classList.remove('visible');
     showToast(msg);
   };
   $('#cookieAcceptBtn')?.addEventListener('click', () => save('all', 'Cookie preferences saved.'));
@@ -960,8 +955,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initScrollReveals();
   initAuth();
-  initRacerGamePage();
-  initDownloadPage();
+  initFormulaGame();
   initLegalReader();
   initFeedbackModal();
   initCookieBar();

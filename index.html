@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nour Khawajah — RACER, SKYBOUND, LIFE6 Latest &amp; LIFE 1</title>
-  <meta name="description" content="Play RACER 3D Formula Racing free in your browser, download SKYBOUND and LIFE6 Latest for macOS, and follow LIFE 1 by Nour Khawajah." />
+  <title>RACER — Free 3D Formula Racing</title>
+  <meta name="description" content="Play RACER 3D open-wheel Formula Racing completely free in your browser. Five original Formula teams, Rapier3D physics, active DRS, AI bots, multiplayer rooms, and 3D garage." />
   <link rel="canonical" href="https://nouraldenkhawajah-source.github.io/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="theme-color" content="#08090c" />
 
-  <meta property="og:title" content="Nour Khawajah — Independent Games" />
-  <meta property="og:description" content="Play RACER free in 3D WebGL and download SKYBOUND &amp; LIFE6 Latest for macOS." />
+  <meta property="og:title" content="RACER — Free 3D Formula Racing" />
+  <meta property="og:description" content="Play 3D open-wheel Formula racing free in your browser with five original teams, active DRS, bots, and multiplayer rooms." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nouraldenkhawajah-source.github.io/" />
   <meta property="og:image" content="https://nouraldenkhawajah-source.github.io/assets/images/racer-grid-hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nour Khawajah — RACER, SKYBOUND, LIFE6 Latest &amp; LIFE 1" />
-  <meta name="twitter:description" content="Play RACER 3D Formula Racing free in your browser or download SKYBOUND &amp; LIFE6 Latest for macOS." />
+  <meta name="twitter:title" content="RACER — Free 3D Formula Racing" />
+  <meta name="twitter:description" content="Play 3D open-wheel Formula racing directly in your browser. Five teams, active DRS, bots, and live multiplayer." />
   <meta name="twitter:image" content="https://nouraldenkhawajah-source.github.io/assets/images/racer-grid-hero.jpg" />
 
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/racer-grid-hero-520.webp 520w, assets/images/racer-grid-hero-800.webp 800w, assets/images/racer-grid-hero.webp 1376w" imagesizes="100vw" fetchpriority="high" />
@@ -24,29 +24,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" /></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Nour Khawajah — Independent Games",
+    "@type": "VideoGame",
+    "name": "RACER — 3D Formula Racing",
+    "genre": ["Racing", "Motorsport"],
+    "gamePlatform": "Web Browser (WebGL 2.0)",
+    "applicationCategory": "Game",
     "url": "https://nouraldenkhawajah-source.github.io/",
     "author": { "@type": "Person", "name": "Nour Khawajah" },
-    "description": "Play RACER 3D Formula Racing free in your browser and download SKYBOUND & LIFE6 Latest for macOS."
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
 </head>
-<body data-page="portfolio">
+<body>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- Persistent Top Work-in-Progress & Bug Report Strip -->
+  <!-- Top Work-in-Progress & Bug Report Strip -->
   <div class="wip-top-bar" role="region" aria-label="Work in progress and bug report">
     <div class="wrap wip-top-inner">
       <div class="wip-top-status">
         <span class="wip-pulse-dot" aria-hidden="true"></span>
         <strong>Work in Progress</strong>
-        <span class="wip-hide-sm">· Active development — help improve the games</span>
+        <span class="wip-hide-sm">· RACER 3D Formula Racing — help improve the game</span>
       </div>
       <div class="wip-top-actions">
         <button type="button" class="wip-top-btn" data-open-feedback="bug">Report Bug</button>
@@ -55,19 +58,21 @@
     </div>
   </div>
 
-  <!-- Minimal Studio Header (Zero Login/Sign Up on Portfolio — Game Only) -->
+  <!-- Dedicated Formula Racing Header -->
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
-      <a href="#home" class="brand" aria-label="NOUR K. — Home">NOUR <span class="brand-accent">K.</span></a>
+      <a href="#home" class="brand" aria-label="RACER — Home"><span>RACE<span class="brand-accent">R</span></span></a>
 
       <nav class="primary-nav" aria-label="Primary Navigation">
-        <a href="#projects" class="active">Projects</a>
-        <a href="download.html">Downloads</a>
-        <a href="#ai">Built With</a>
+        <a href="#home" class="active">Home</a>
+        <a href="#race">Play 3D</a>
+        <a href="#teams">5 Formula Teams</a>
+        <a href="#media">Media</a>
       </nav>
 
       <div class="header-cta">
-        <a href="racer.html#race" class="btn btn-primary btn-sm">Play RACER</a>
+        <button type="button" class="btn btn-outline btn-sm" id="navAuthBtn" data-open-auth="login">Log In / Sign Up</button>
+        <a href="#race" class="btn btn-primary btn-sm" data-launch-racer>Play Now</a>
         <button type="button" class="menu-toggle" id="menuOpenBtn" aria-label="Open navigation menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
@@ -79,20 +84,21 @@
   <!-- Mobile Drawer -->
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation" aria-hidden="true" inert>
     <button type="button" class="mobile-nav-close" id="menuCloseBtn" aria-label="Close navigation menu">&times;</button>
-    <a href="#projects" class="mobile-link">Projects</a>
-    <a href="download.html" class="mobile-link">Downloads</a>
-    <a href="#ai" class="mobile-link">Built With</a>
+    <a href="#home" class="mobile-link">Home</a>
+    <a href="#race" class="mobile-link" data-launch-racer>Play 3D</a>
+    <a href="#teams" class="mobile-link">5 Formula Teams</a>
+    <a href="#media" class="mobile-link">Media</a>
     <div class="mobile-nav-actions">
-      <a href="racer.html#race" class="btn btn-primary">Play RACER Free</a>
+      <button type="button" class="btn btn-primary" id="mobileAuthBtn" data-open-auth="login">Log In / Sign Up</button>
       <button type="button" class="btn btn-outline" data-open-feedback="bug">Report Bug</button>
     </div>
   </nav>
 
   <main id="main">
     <!-- ====================================================================
-         FULL-BLEED CINEMATIC HERO + INTERACTIVE 4-WORLD REEL BAR
+         1. FULL-BLEED CINEMATIC FORMULA HERO
          ==================================================================== -->
-    <section class="hero-cinema" id="home" aria-label="Hero showcase">
+    <section class="hero-cinema" id="home" aria-label="RACER Formula Racing hero">
       <div class="hero-backdrop-wrap" id="heroBackdropWrap" aria-hidden="true">
         <div class="hero-slide is-active" data-slide="0">
           <picture>
@@ -105,46 +111,35 @@
 
       <div class="wrap">
         <div class="hero-content">
-          <h1 class="hero-title">NOUR <span>KHAWAJAH</span></h1>
-          <p class="hero-tagline">Independent games built with AI.</p>
+          <span class="kicker">Free 3D Open-Wheel Formula Racing · Browser Native</span>
+          <h1 class="hero-title">RACE<span>R</span></h1>
+          <p class="hero-tagline">
+            Five original Formula teams, real Rapier3D physics, active DRS rear wings, AI rivals, and live multiplayer rooms — play instantly in your browser.
+          </p>
           <div class="hero-actions">
-            <a href="racer.html#race" class="btn btn-primary btn-lg">Play RACER Free</a>
-            <a href="#projects" class="btn btn-outline btn-lg">See Projects</a>
+            <a href="#race" class="btn btn-primary btn-lg" data-launch-racer>Play 3D Now</a>
+            <a href="#teams" class="btn btn-outline btn-lg">5 Formula Teams</a>
           </div>
         </div>
       </div>
 
-      <!-- Interactive World Reel Switcher -->
+      <!-- Interactive 2-Scene Formula Backdrop Switcher -->
       <div class="hero-reel-bar" id="heroReelBar">
         <div class="wrap">
-          <div class="hero-reel-grid" role="tablist" aria-label="Preview game worlds">
+          <div class="hero-reel-grid" role="tablist" aria-label="Switch Formula hero view">
             <button type="button" class="hero-reel-btn active" role="tab" aria-selected="true"
               data-webp-800="assets/images/racer-grid-hero-800.webp"
               data-webp-full="assets/images/racer-grid-hero.webp"
-              data-jpg="assets/images/racer-grid-hero.jpg" data-w="1376" data-h="768">
+              data-jpg="assets/images/racer-grid-hero.jpg">
               <span class="reel-index">01</span>
-              <span class="reel-name">RACER</span>
+              <span class="reel-name">Starting Grid</span>
             </button>
             <button type="button" class="hero-reel-btn" role="tab" aria-selected="false"
-              data-webp-800="assets/images/skybound-hero-800.webp"
-              data-webp-full="assets/images/skybound-hero.webp"
-              data-jpg="assets/images/skybound-hero.jpg" data-w="1376" data-h="768">
+              data-webp-800="assets/images/racer-rain-action-800.webp"
+              data-webp-full="assets/images/racer-rain-action.webp"
+              data-jpg="assets/images/racer-rain-action.jpg">
               <span class="reel-index">02</span>
-              <span class="reel-name">SKYBOUND</span>
-            </button>
-            <button type="button" class="hero-reel-btn" role="tab" aria-selected="false"
-              data-webp-800="assets/images/life6-hero-800.webp"
-              data-webp-full="assets/images/life6-hero.webp"
-              data-jpg="assets/images/life6-hero.jpg" data-w="1440" data-h="810">
-              <span class="reel-index">03</span>
-              <span class="reel-name">LIFE6 Latest</span>
-            </button>
-            <button type="button" class="hero-reel-btn" role="tab" aria-selected="false"
-              data-webp-800="assets/images/life1-openworld-hero-800.webp"
-              data-webp-full="assets/images/life1-openworld-hero.webp"
-              data-jpg="assets/images/life1-openworld-hero.jpg" data-w="1376" data-h="768">
-              <span class="reel-index">04</span>
-              <span class="reel-name">LIFE 1</span>
+              <span class="reel-name">Wet-Track Duel</span>
             </button>
           </div>
         </div>
@@ -152,176 +147,185 @@
     </section>
 
     <!-- ====================================================================
-         PROJECTS — CLEAN CINEMATIC SHOWCASE (Zero Image Text, Zero Clutter)
+         2. LIVE 3D FORMULA CIRCUIT STAGE
          ==================================================================== -->
-    <section class="section section-alt" id="projects">
+    <section class="section section-alt" id="race">
       <div class="wrap">
         <div class="section-header reveal">
-          <h2 class="display-title">Projects</h2>
+          <div>
+            <span class="kicker">WebGL 2.0 · Three.js + Rapier3D</span>
+            <h2 class="display-title">Play 3D Circuit</h2>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="fps-pill" id="gpFpsPill" aria-live="off">60 FPS · 3D LIVE</span>
+            <button type="button" class="btn btn-outline btn-sm" id="gpFullscreenBtn">Fullscreen 3D</button>
+            <a href="game/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="gpPopoutLink">Open Full Tab &nearr;</a>
+          </div>
         </div>
 
-        <div class="projects-stack">
-          <!-- 1. RACER -->
-          <article class="project-showcase reveal" id="racer">
-            <div class="project-media mask-reveal">
-              <picture>
-                <source type="image/webp" srcset="assets/images/racer-grid-hero-800.webp 800w, assets/images/racer-grid-hero.webp 1376w" sizes="(max-width: 1080px) 100vw, 58vw" />
-                <img src="assets/images/racer-grid-hero.jpg" alt="RACER 3D Formula racing starting grid" width="1376" height="768" loading="lazy" decoding="async" />
-              </picture>
-            </div>
+        <!-- Race Mode Switcher & 5-Formula Quick Selector -->
+        <div class="gp-toolbar">
+          <div class="tab-strip" id="gpModeTabs" role="group" aria-label="Formula race mode">
+            <button type="button" class="active" aria-pressed="true" data-gp-mode="quick_race">Race with Bots</button>
+            <button type="button" aria-pressed="false" data-gp-mode="multiplayer">Multiplayer Online</button>
+            <button type="button" aria-pressed="false" data-gp-mode="free_drive">Free Race</button>
+            <button type="button" aria-pressed="false" data-gp-mode="time_trial">Time Trial</button>
+            <button type="button" aria-pressed="false" data-gp-mode="garage">3D Formula Garage</button>
+          </div>
 
-            <div class="project-body">
-              <span class="made-by-badge gemini">
-                <img src="assets/logos/gemini.svg" alt="" width="15" height="15" />
-                Made by Gemini 4 Neon
-              </span>
+          <div class="gp-car-pills" id="gpCarPills" role="group" aria-label="Choose Formula team"></div>
+        </div>
 
-              <h3 class="project-title">RACER</h3>
+        <!-- Multiplayer Room Code Bar -->
+        <div class="mp-lobby" id="mpLobbyPanel" style="display:none">
+          <div class="mp-lobby-controls">
+            <button type="button" class="btn btn-primary btn-sm" id="mpCreateRoomBtn">Create &amp; Launch Room</button>
+            <input type="text" id="mpRoomInput" placeholder="Room Code (e.g. GP-4821)" maxlength="12" aria-label="Room code" />
+            <button type="button" class="btn btn-outline btn-sm" id="mpJoinRoomBtn">Join 3D Room</button>
+            <button type="button" class="btn btn-outline btn-sm" id="mpOpenSecondTabBtn">Open 2nd Tab (Live 3D Sync) &nearr;</button>
+          </div>
+          <p class="mp-status" id="mpLobbyStatus">
+            Create or join a Room Code to race head-to-head in real 3D across browser tabs.
+          </p>
+        </div>
 
-              <p class="project-desc">
-                Free 3D open-wheel Formula racing in your browser with bots, multiplayer rooms, active DRS, and five original teams.
-              </p>
-
-              <div class="project-actions">
-                <a href="racer.html#race" class="btn btn-primary btn-lg">Play RACER</a>
-                <a href="racer.html" class="btn btn-outline btn-lg">Explore RACER</a>
+        <!-- Fast-Boot 3D Formula Stage -->
+        <div class="gp-3d-stage" id="gp3dStage">
+          <div class="gp-launch-poster" id="gpLaunchPoster">
+            <picture>
+              <source type="image/webp" srcset="assets/images/racer-rain-action-800.webp 800w, assets/images/racer-rain-action.webp 1376w" sizes="100vw" />
+              <img src="assets/images/racer-rain-action.jpg" alt="Formula cars battling on a wet circuit" width="1376" height="768" loading="lazy" decoding="async" />
+            </picture>
+            <div class="gp-launch-inner">
+              <span class="kicker">Instant WebGL 2.0 · Zero Download</span>
+              <h3>Ready on the Grid</h3>
+              <p>Click below to boot the 3D Formula engine directly inside this viewport with active DRS, bots, and live multiplayer.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:4px">
+                <button type="button" class="btn btn-primary btn-lg" data-launch-racer>Launch 3D Race</button>
+                <a href="game/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">Launch in Full Tab &nearr;</a>
               </div>
             </div>
-          </article>
+          </div>
+        </div>
 
-          <!-- 2. SKYBOUND -->
-          <article class="project-showcase reverse reveal" id="skybound">
-            <div class="project-media mask-reveal">
-              <picture>
-                <source type="image/webp" srcset="assets/images/skybound-hero-800.webp 800w, assets/images/skybound-hero.webp 1376w" sizes="(max-width: 1080px) 100vw, 58vw" />
-                <img src="assets/images/skybound-hero.jpg" alt="SKYBOUND commercial airliner over coastal airport and city" width="1376" height="768" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-
-            <div class="project-body">
-              <span class="made-by-badge codex">
-                <img src="assets/logos/openai.svg" alt="" width="15" height="15" />
-                Made by Codex 6.1 SOL
-              </span>
-
-              <h3 class="project-title">SKYBOUND</h3>
-
-              <p class="project-desc">
-                Flight life simulator and open world. Fly a full commercial airliner, walk the cabin and airport, or drive to your villa.
-              </p>
-
-              <div class="project-actions">
-                <a href="https://github.com/nouraldenkhawajah-source/nouraldenkhawajah-source.github.io/releases/download/v1.0.0/SKYBOUND-macOS.zip" rel="noopener" class="btn btn-primary btn-lg">Download SKYBOUND (835 MB)</a>
-                <a href="download.html#skybound" class="btn btn-outline btn-lg">SKYBOUND Guide</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. LIFE6 Latest -->
-          <article class="project-showcase reveal" id="life6">
-            <div class="project-media mask-reveal">
-              <picture>
-                <source type="image/webp" srcset="assets/images/life6-hero-800.webp 800w, assets/images/life6-hero.webp 1440w" sizes="(max-width: 1080px) 100vw, 58vw" />
-                <img src="assets/images/life6-hero.jpg" alt="LIFE6 Latest flight and open-world cover art" width="1440" height="810" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-
-            <div class="project-body">
-              <span class="made-by-badge claude">
-                <img src="assets/logos/claude.svg" alt="" width="15" height="15" />
-                Made by Claude Opus 5.5
-              </span>
-
-              <h3 class="project-title">LIFE6 Latest</h3>
-
-              <p class="project-desc">
-                Flight life simulator and coastal open world with a walkable 168-seat airliner, two airports, villa, and vehicles.
-              </p>
-
-              <div class="project-actions">
-                <a href="https://github.com/nouraldenkhawajah-source/nouraldenkhawajah-source.github.io/releases/download/v1.0.0/LIFE6-Latest-macOS.zip" rel="noopener" class="btn btn-primary btn-lg">Download LIFE6 Latest (386 MB)</a>
-                <a href="download.html#life6" class="btn btn-outline btn-lg">LIFE6 Guide</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. LIFE 1 -->
-          <article class="project-showcase reverse reveal" id="life1">
-            <div class="project-media mask-reveal">
-              <picture>
-                <source type="image/webp" srcset="assets/images/life1-openworld-hero-800.webp 800w, assets/images/life1-openworld-hero.webp 1376w" sizes="(max-width: 1080px) 100vw, 58vw" />
-                <img src="assets/images/life1-openworld-hero.jpg" alt="LIFE 1 open-world protagonist, cliffside villa, and supercars" width="1376" height="768" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-
-            <div class="project-body">
-              <span class="made-by-badge">Coming Soon</span>
-
-              <h3 class="project-title">LIFE 1</h3>
-
-              <p class="project-desc">
-                Upcoming open-world game with a playable character on foot, supercars, a private cliffside villa, and a coastal city.
-              </p>
-
-              <div class="project-actions">
-                <button type="button" class="btn btn-light btn-lg" data-open-feedback="suggestion" data-feedback-area="LIFE 1">Suggest Ideas</button>
-              </div>
-            </div>
-          </article>
+        <!-- Controls Reference Strip -->
+        <div class="gp-controls-bar" id="controls">
+          <span><strong>W / S / Arrows</strong> Gas &amp; Brake</span>
+          <span><strong>A / D</strong> Steer</span>
+          <span><strong>Shift</strong> DRS Rear Wing</span>
+          <span><strong>C / V</strong> Camera / Rear</span>
+          <span><strong>R</strong> Reset Track</span>
+          <span><strong>Esc</strong> Pause</span>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         BUILT WITH — APPS ONLY (Official Logos, Zero Model Names)
+         3. FIVE ORIGINAL FORMULA TEAMS SHOWROOM
          ==================================================================== -->
-    <section class="section" id="ai">
+    <section class="section" id="teams">
       <div class="wrap">
         <div class="section-header reveal">
-          <h2 class="display-title">Built With</h2>
+          <div>
+            <span class="kicker">Original Open-Wheel Grid</span>
+            <h2 class="display-title">5 Formula Teams</h2>
+          </div>
+          <div class="tab-strip" id="unitTabs" role="group" aria-label="Speed unit">
+            <button type="button" class="active" aria-pressed="true" data-unit="kmh">km/h</button>
+            <button type="button" aria-pressed="false" data-unit="mph">mph</button>
+          </div>
         </div>
 
-        <div class="apps-grid reveal">
-          <div class="app-tile">
-            <img src="assets/logos/claude.svg" alt="Claude logo" width="34" height="34" loading="lazy" decoding="async" />
-            <strong>Claude</strong>
+        <div class="garage-layout reveal">
+          <div class="garage-stage">
+            <div class="garage-stage-media">
+              <img id="carImg" src="assets/images/team-apex-gp01.webp" alt="APEX GP-01 open-wheel Formula car" width="1376" height="768" loading="lazy" decoding="async" />
+            </div>
+            <div class="garage-stage-foot">
+              <div class="swatches" id="carSwatches" role="group" aria-label="Team livery finishes"></div>
+              <span id="carPaintLabel" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-2);text-transform:uppercase">Apex Crimson</span>
+            </div>
           </div>
-          <div class="app-tile">
-            <img src="assets/logos/gemini.svg" alt="Gemini logo" width="34" height="34" loading="lazy" decoding="async" />
-            <strong>Gemini</strong>
-          </div>
-          <div class="app-tile">
-            <img src="assets/logos/openai.svg" alt="OpenAI logo" width="34" height="34" loading="lazy" decoding="async" />
-            <strong>OpenAI</strong>
+
+          <div class="garage-info">
+            <div>
+              <span class="kicker" id="carCategory">Crimson Works · Formula GP</span>
+              <h3 id="carName">APEX GP-01</h3>
+              <p id="carSummary" style="margin:12px 0 0;color:var(--ink-2);font-size:0.95rem"></p>
+              <div class="garage-drivetrain" id="carDrivetrain"></div>
+
+              <div class="spec-trio">
+                <div><strong id="carHp">1,020</strong><span>Horsepower</span></div>
+                <div><strong id="carSpeed">358</strong><span id="carSpeedUnit">km/h Top</span></div>
+                <div><strong id="carAccel">2.1 s</strong><span id="carAccelUnit">0–100 km/h</span></div>
+              </div>
+
+              <div class="stat-bars" id="carBars"></div>
+            </div>
+
+            <div style="margin-top:26px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-sm" id="driveSelectedBtn">Race This Formula Car</button>
+              <div style="display:flex;gap:8px">
+                <button type="button" class="btn btn-outline btn-sm" id="carPrevBtn">Prev</button>
+                <button type="button" class="btn btn-outline btn-sm" id="carNextBtn">Next</button>
+              </div>
+            </div>
           </div>
         </div>
+
+        <div class="car-selector-strip reveal" id="carStrip" role="tablist" aria-label="Select one of five Formula teams"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. FORMULA MEDIA GALLERY
+         ==================================================================== -->
+    <section class="section section-alt" id="media">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <div>
+            <span class="kicker">Gallery</span>
+            <h2 class="display-title">Media</h2>
+          </div>
+          <div class="tab-strip" id="mediaFilters" role="group" aria-label="Filter media">
+            <button type="button" class="active" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" aria-pressed="false" data-filter="track">On Track</button>
+            <button type="button" aria-pressed="false" data-filter="teams">Formula Teams</button>
+          </div>
+        </div>
+
+        <div class="media-grid reveal" id="mediaGrid"></div>
       </div>
     </section>
   </main>
 
-  <!-- Clean, Simple, Legally Complete Footer -->
-  <footer class="site-footer" id="legal">
+  <!-- Clean Formula-Only Legal Footer -->
+  <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="#home" class="brand" style="font-size:1.6rem">NOUR <span class="brand-accent">K.</span></a>
+          <a href="#home" class="brand" style="font-size:1.7rem"><span>RACE<span class="brand-accent">R</span></span></a>
+          <p style="margin:12px 0 0;color:var(--ink-2);font-size:0.88rem;max-width:34ch">
+            Free 3D open-wheel Formula racing directly in your browser.
+          </p>
         </div>
 
         <div class="footer-col">
-          <h2 class="footer-heading">Games</h2>
+          <h2 class="footer-heading">Play</h2>
           <ul>
-            <li><a href="racer.html#race">Play RACER</a></li>
-            <li><a href="download.html#skybound">Download SKYBOUND</a></li>
-            <li><a href="download.html#life6">Download LIFE6 Latest</a></li>
+            <li><a href="#race" data-launch-racer>Play 3D Circuit</a></li>
+            <li><a href="#teams">5 Formula Teams</a></li>
+            <li><a href="#media">Media Gallery</a></li>
+            <li><a href="game/index.html" target="_blank" rel="noopener noreferrer">Launch Full Tab</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h2 class="footer-heading">Feedback</h2>
+          <h2 class="footer-heading">Account &amp; Feedback</h2>
           <ul>
+            <li><button type="button" data-open-auth="login">Log In / Sign Up</button></li>
             <li><button type="button" data-open-feedback="bug">Report a Bug</button></li>
             <li><button type="button" data-open-feedback="suggestion">Suggest Idea</button></li>
-            <li><a href="mailto:contact@nourkhawajah.dev">contact@nourkhawajah.dev</a></li>
           </ul>
         </div>
 
@@ -338,10 +342,131 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Nour Khawajah. All rights reserved.</span>
-        <span>Independent projects · Not affiliated with FIA, Formula One, any airline, carmaker, or AI vendor.</span>
+        <span>Independent Formula racing game · Not affiliated with FIA, Formula One, or any car manufacturer.</span>
       </div>
     </div>
   </footer>
+
+  <!-- Driver Account Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true" inert>
+    <div class="modal-dialog" style="max-width:540px">
+      <div class="modal-head">
+        <h2 id="authModalTitle">RACER Driver Account</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close account modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="authGuestView">
+          <div class="tab-strip" id="authModeTabs" style="margin-bottom:20px;width:100%" role="group" aria-label="Account mode">
+            <button type="button" class="active" data-auth-tab="login" style="flex:1">Log In</button>
+            <button type="button" data-auth-tab="signup" style="flex:1">Sign Up</button>
+          </div>
+
+          <form id="loginForm" class="form-stack" novalidate>
+            <div class="field">
+              <label for="loginId">Email or Driver Handle *</label>
+              <input type="text" id="loginId" placeholder="you@example.com or handle" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="loginPass">Password *</label>
+              <input type="password" id="loginPass" placeholder="Your password" autocomplete="current-password" required />
+            </div>
+            <label class="consent-check">
+              <input type="checkbox" id="loginRemember" checked />
+              <span>Keep me signed in on this browser</span>
+            </label>
+            <div class="field-err" id="loginErr"></div>
+            <button type="submit" class="btn btn-primary">Log In</button>
+          </form>
+
+          <form id="signupForm" class="form-stack" style="display:none" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="suName">Display Name *</label>
+                <input type="text" id="suName" placeholder="e.g. Alex Carter" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="suHandle">Driver Handle *</label>
+                <input type="text" id="suHandle" placeholder="e.g. APEX_01" maxlength="18" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="suEmail">Email Address *</label>
+              <input type="email" id="suEmail" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="suPass">Password (8+ chars) *</label>
+                <input type="password" id="suPass" placeholder="At least 8 characters" autocomplete="new-password" required />
+              </div>
+              <div class="field">
+                <label for="suPass2">Confirm Password *</label>
+                <input type="password" id="suPass2" placeholder="Repeat password" autocomplete="new-password" required />
+              </div>
+            </div>
+            <label class="consent-check">
+              <input type="checkbox" id="suAgree" required />
+              <span>
+                I confirm I am at least 13 years old and agree to the
+                <button type="button" class="text-link" data-legal="terms">Terms of Use</button>,
+                <button type="button" class="text-link" data-legal="privacy">Privacy Policy</button>, and
+                <button type="button" class="text-link" data-legal="copyright">Copyright Rules</button>.
+              </span>
+            </label>
+            <div class="field-err" id="signupErr"></div>
+            <button type="submit" class="btn btn-primary">Create Free Account</button>
+          </form>
+
+          <p class="auth-disclosure">
+            Passwords are stored locally with salted SHA-256 hashing so your driver handle and lap records stay synced inside RACER.
+          </p>
+        </div>
+
+        <div id="authProfileView" style="display:none">
+          <div class="profile-panel">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+              <div>
+                <h3 id="profName" style="margin:0;font-family:var(--font-display);font-size:1.8rem;text-transform:uppercase">Driver</h3>
+                <div id="profHandleEmail" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-2)"></div>
+              </div>
+              <span class="status-pill" id="profId">DRV</span>
+            </div>
+            <div class="spec-trio" style="margin-top:18px">
+              <div><strong id="profRaces">0</strong><span>Races</span></div>
+              <div><strong id="profWins">0</strong><span>Wins</span></div>
+              <div><strong id="profBest">--:--.---</strong><span>Best Lap</span></div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" class="btn btn-outline btn-sm" id="exportAccountBtn">Export Data (JSON)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Sign Out</button>
+          </div>
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <span style="font-size:0.8rem;color:var(--ink-muted)">GDPR Right to Erasure: permanently remove your account.</span>
+            <button type="button" class="text-link" id="deleteAccountBtn" style="color:#ff8a7a">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Full-screen image viewer" aria-hidden="true" inert>
+    <div class="lightbox-dialog">
+      <img class="lightbox-img" id="lbImg" src="assets/images/racer-grid-hero.webp" alt="" width="1376" height="768" />
+      <div class="lightbox-foot">
+        <div>
+          <strong id="lbTitle" style="font-family:var(--font-display);font-size:1.35rem;text-transform:uppercase"></strong>
+          <div id="lbCaption" style="font-size:0.86rem;color:var(--ink-2);margin-top:2px"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="btn btn-outline btn-sm" id="lbPrev">Prev</button>
+          <button type="button" class="btn btn-outline btn-sm" id="lbNext">Next</button>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close viewer">&times;</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- 2-Column Legal Center Modal -->
   <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" aria-hidden="true" inert>
@@ -370,18 +495,18 @@
       <div class="modal-body">
         <div class="tab-strip" id="fbModeTabs" style="margin-bottom:18px" role="group" aria-label="Feedback type">
           <button type="button" class="active" data-mode="bug">Report a Bug</button>
-          <button type="button" data-mode="suggestion">Suggest Idea</button>
+          <button type="button" data-mode="suggestion">Suggest a Feature</button>
         </div>
         <form id="feedbackForm" class="form-stack" novalidate>
           <div class="form-row-2">
             <div class="field">
-              <label for="fbArea">Game / Topic</label>
+              <label for="fbArea">Area</label>
               <select id="fbArea">
-                <option>RACER</option>
-                <option>SKYBOUND</option>
-                <option>LIFE6 Latest</option>
-                <option>LIFE 1</option>
-                <option>Website</option>
+                <option>Formula Driving &amp; Physics</option>
+                <option>AI Bots</option>
+                <option>Multiplayer Room Sync</option>
+                <option>Formula Teams &amp; Audio</option>
+                <option>Driver Account / Website</option>
               </select>
             </div>
             <div class="field">
@@ -391,12 +516,12 @@
           </div>
           <div class="field">
             <label for="fbSummary">Summary *</label>
-            <input type="text" id="fbSummary" placeholder="Short summary..." required />
+            <input type="text" id="fbSummary" placeholder="Brief summary..." required />
             <span class="field-err" id="errFbSummary"></span>
           </div>
           <div class="field">
             <label for="fbDetails">Details *</label>
-            <textarea id="fbDetails" rows="4" placeholder="Describe the bug or idea..." required></textarea>
+            <textarea id="fbDetails" rows="4" placeholder="Steps to reproduce or suggestion..." required></textarea>
             <span class="field-err" id="errFbDetails"></span>
           </div>
           <button type="submit" class="btn btn-primary" id="fbSubmitBtn">Submit Bug Report</button>
@@ -405,7 +530,7 @@
     </div>
   </div>
 
-  <!-- Minimal GDPR Cookie Notice -->
+  <!-- Minimal Cookie Notice -->
   <aside class="cookie-bar" id="cookieBar" role="region" aria-label="Cookie Preferences">
     <p>
       <strong>Cookies:</strong> Essential storage only. Zero ad trackers.
@@ -418,6 +543,6 @@
   </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/app.js?v=5"></script>
+  <script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

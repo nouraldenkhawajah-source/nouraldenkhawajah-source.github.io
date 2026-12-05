@@ -1,77 +1,9 @@
 /**
- * Nour Khawajah — Portfolio, RACER (Free 3D Formula Racing), SKYBOUND, LIFE6 Latest & LIFE 1
- * Single source of truth for projects, 5 original Formula GP teams, clean media gallery,
- * system requirements, permanent download CDN URLs, and plain-English legal & license credits.
+ * RACER — Free 3D Formula Racing
+ * Single source of truth for the 5 original Formula GP teams, clean media gallery,
+ * and plain-English legal & Creative Commons attributions.
  */
 
-export const RELEASE_URLS = {
-  skybound:
-    'https://github.com/nouraldenkhawajah-source/nouraldenkhawajah-source.github.io/releases/download/v1.0.0/SKYBOUND-macOS.zip',
-  life6:
-    'https://github.com/nouraldenkhawajah-source/nouraldenkhawajah-source.github.io/releases/download/v1.0.0/LIFE6-Latest-macOS.zip',
-};
-
-export const PROFILE = {
-  name: 'Nour Khawajah',
-  monogram: 'NK',
-  contactEmail: 'contact@nourkhawajah.dev',
-  supportEmail: 'support@life1game.com',
-  legalEmail: 'legal@life1game.com',
-};
-
-export const PROJECTS = [
-  {
-    id: 'racer',
-    title: 'RACER',
-    madeBy: 'Made by Gemini 4 Neon',
-    status: 'Playable Now · Free',
-    isLive: true,
-    summary:
-      'Free 3D open-wheel Formula racing in your browser with bots, multiplayer rooms, active DRS, and five original teams.',
-    image: 'assets/images/racer-grid-hero.webp',
-    href: 'racer.html',
-    playHref: 'racer.html#race',
-  },
-  {
-    id: 'skybound',
-    title: 'SKYBOUND',
-    madeBy: 'Made by Codex 6.1 SOL',
-    status: 'Playable · Free Download',
-    isLive: true,
-    summary:
-      'Flight life simulator and open world. Fly a full commercial airliner, walk the cabin and airport, or drive to your villa.',
-    image: 'assets/images/skybound-hero.webp',
-    href: 'download.html#skybound',
-    downloadHref: RELEASE_URLS.skybound,
-  },
-  {
-    id: 'life6',
-    title: 'LIFE6 Latest',
-    madeBy: 'Made by Claude Opus 5.5',
-    status: 'Playable · Free Download',
-    isLive: true,
-    summary:
-      'Flight life simulator and coastal open world with a walkable 168-seat airliner, two airports, villa, and vehicles.',
-    image: 'assets/images/life6-hero.webp',
-    href: 'download.html#life6',
-    downloadHref: RELEASE_URLS.life6,
-  },
-  {
-    id: 'life1',
-    title: 'LIFE 1',
-    status: 'Coming Soon',
-    isLive: false,
-    summary:
-      'Upcoming open-world game with a playable character on foot, supercars, a private cliffside villa, and a coastal city.',
-    image: 'assets/images/life1-openworld-hero.webp',
-    href: 'download.html',
-  },
-];
-
-/**
- * RACER — 5 Original Open-Wheel Formula Grand Prix Teams ONLY
- * 100% original unbranded Formula chassis & liveries — zero real-world trademarks.
- */
 export const FORMULA_TEAMS = [
   {
     id: 'apex-gp01',
@@ -189,7 +121,7 @@ export const RACING_MEDIA = [
   {
     title: 'Formula Starting Grid',
     category: 'track',
-    kind: 'Key Art',
+    kind: 'On Track',
     caption: 'Original open-wheel Formula teams lined up under five red start lights at golden hour.',
     image: 'assets/images/racer-grid-hero.webp',
     thumb: 'assets/images/racer-grid-hero-800.webp',
@@ -197,7 +129,7 @@ export const RACING_MEDIA = [
   {
     title: 'Twilight Wet-Track Duel',
     category: 'track',
-    kind: 'Key Art',
+    kind: 'On Track',
     caption: 'Wheel-to-wheel Formula battle climbing through a rain-soaked forest corner with glowing rain LEDs.',
     image: 'assets/images/racer-rain-action.webp',
     thumb: 'assets/images/racer-rain-action-800.webp',
@@ -205,7 +137,7 @@ export const RACING_MEDIA = [
   {
     title: 'APEX GP-01 Studio',
     category: 'teams',
-    kind: 'Team Showcase',
+    kind: 'Formula Team',
     caption: 'Crimson Works open-wheel Formula chassis with sculpted undercut sidepods and carbon floor.',
     image: 'assets/images/team-apex-gp01.webp',
     thumb: 'assets/images/team-apex-gp01-800.webp',
@@ -213,7 +145,7 @@ export const RACING_MEDIA = [
   {
     title: 'SOLARA V6-R Studio',
     category: 'teams',
-    kind: 'Team Showcase',
+    kind: 'Formula Team',
     caption: 'Deep matte navy and solar-gold high-downforce Formula Grand Prix contender.',
     image: 'assets/images/team-solara-gp02.webp',
     thumb: 'assets/images/team-solara-gp02-800.webp',
@@ -221,7 +153,7 @@ export const RACING_MEDIA = [
   {
     title: 'VELOX E-TURBO Studio',
     category: 'teams',
-    kind: 'Team Showcase',
+    kind: 'Formula Team',
     caption: 'Papaya and exposed carbon low-drag Formula machine tuned for maximum straightline velocity.',
     image: 'assets/images/team-velox-gp03.webp',
     thumb: 'assets/images/team-velox-gp03-800.webp',
@@ -229,7 +161,7 @@ export const RACING_MEDIA = [
   {
     title: 'NORDIC SILVER-X Studio',
     category: 'teams',
-    kind: 'Team Showcase',
+    kind: 'Formula Team',
     caption: 'Brushed liquid silver and arctic teal endurance-spec open-wheel Formula car.',
     image: 'assets/images/team-nordic-gp04.webp',
     thumb: 'assets/images/team-nordic-gp04-800.webp',
@@ -237,44 +169,13 @@ export const RACING_MEDIA = [
   {
     title: 'EMERALD AERO-GT Studio',
     category: 'teams',
-    kind: 'Team Showcase',
+    kind: 'Formula Team',
     caption: 'Metallic racing emerald and lime lightweight qualifying Formula chassis.',
     image: 'assets/images/team-emerald-gp05.webp',
     thumb: 'assets/images/team-emerald-gp05-800.webp',
   },
 ];
 
-export const SYSTEM_REQS = {
-  browser: [
-    ['Game', 'RACER — 3D Formula Racing'],
-    ['Browser', 'Chrome, Safari, Firefox, or Edge (WebGL 2)'],
-    ['Account', 'Optional free Sign Up inside RACER'],
-  ],
-  desktop: [
-    ['Games', 'SKYBOUND (835 MB) & LIFE6 Latest (386 MB)'],
-    ['Platform', 'macOS 13+ (Apple Silicon & Intel)'],
-    ['Engine', 'Godot 4.7.2 bundled inside each app'],
-  ],
-};
-
-export const DOWNLOAD_FAQS = [
-  {
-    q: 'How do I open SKYBOUND or LIFE6 Latest on Mac?',
-    a: 'Unzip the downloaded archive, right-click the .app, and choose Open -> Open (first launch caches 3D assets for ~15–30 seconds).',
-  },
-  {
-    q: 'Do I need to install Godot separately?',
-    a: 'No. Both macOS downloads are self-contained and bundle the universal Godot 4.7.2 runtime inside the app.',
-  },
-  {
-    q: 'Does RACER require a download or account?',
-    a: 'No. RACER runs free in your browser immediately; driver accounts are optional inside the game.',
-  },
-];
-
-/**
- * Simple, Plain-English, Legally Complete Rules & Open-Asset Credits
- */
 export const LEGAL_DOCS = {
   privacy: {
     tab: 'Privacy',
@@ -284,15 +185,15 @@ export const LEGAL_DOCS = {
       {
         heading: 'What We Collect',
         paragraphs: [
-          'Browsing this site and playing as a guest requires zero personal data. We use zero ad trackers and never sell user data.',
-          'If you optionally create a RACER account, your name, handle, email, salted SHA-256 password hash, and lap stats are stored locally in your browser.',
+          'Playing RACER as a guest requires zero personal data. We use zero ad trackers and never sell player data.',
+          'If you optionally create a RACER driver account, your display name, driver handle, email, salted SHA-256 password hash, and lap stats are stored locally in your browser.',
         ],
       },
       {
         heading: 'Your Rights & Age (GDPR / CCPA / COPPA)',
         paragraphs: [
-          'You can export or permanently delete your RACER account anytime inside your Driver Profile, or email legal@life1game.com.',
-          'Creating an account requires age 13+ (or 16+ where required by local EU law without parental consent).',
+          'You can export or permanently delete your RACER account anytime inside your Driver Profile.',
+          'Creating a driver account requires age 13+ (or 16+ where required by local EU law without parental consent).',
         ],
       },
     ],
@@ -305,13 +206,13 @@ export const LEGAL_DOCS = {
       {
         heading: 'Free Personal License',
         paragraphs: [
-          'RACER, SKYBOUND, LIFE6 Latest, and LIFE 1 are free for personal, non-commercial play. Do not resell, monetize, tamper with scores, or redistribute modified copies as your own.',
+          'RACER is free for personal, non-commercial browser play. Do not resell, monetize, tamper with lap scores, or redistribute modified copies as your own.',
         ],
       },
       {
         heading: 'Work in Progress & Liability',
         paragraphs: [
-          'All games are actively in development and provided "as is" without warranties. The creator is not liable for indirect damages or local browser data loss.',
+          'RACER is actively in development and provided "as is" without warranties. The creator is not liable for indirect damages or local browser storage loss.',
         ],
       },
     ],
@@ -324,21 +225,15 @@ export const LEGAL_DOCS = {
       {
         heading: 'Ownership & Non-Affiliation',
         paragraphs: [
-          '© 2026 Nour Khawajah. Original code, site design, and custom rigs are protected by copyright. These are independent projects — not affiliated with or endorsed by Formula One, FIA, any airline, carmaker, or AI company (Claude/Anthropic, Gemini/Google, OpenAI).',
+          '© 2026 Nour Khawajah. Original game code, website design, and custom rigs are protected by copyright. RACER is an independent open-wheel racing game — not affiliated with or endorsed by Formula One, FIA, or any real-world racing team or car manufacturer.',
         ],
       },
       {
         heading: 'Open Licenses (CC BY 4.0 / CC0 / MIT)',
         paragraphs: [
-          'RACER Formula Chassis (CC BY 4.0): Derived from "Formula F226" by CarlosCG31 (https://sketchfab.com/3d-models/formula-f226-a4dd03155ab64a6a9b7c677af189c1a1), modified & rigged for RACER (https://creativecommons.org/licenses/by/4.0/).',
-          'RACER Music (CC BY 4.0): "Aerosol of my Love", "Floating Cities", "Equatorial Complex", "Ether Vox", "Nightdreams", "Chill Wave", and "Newer Wave" by Kevin MacLeod (incompetech.com).',
-          'Engines & Packs: Godot Engine 4.7.2 (MIT), Three.js (MIT), Rapier 3D (Apache-2.0), Poly Haven & Kenney & Quaternius (CC0), pmndrs/racing-game SFX (MIT), and amvlab aircraft meshes (CC BY 4.0; full desktop credits inside CREDITS.md).',
-        ],
-      },
-      {
-        heading: 'Copyright / DMCA Requests',
-        paragraphs: [
-          'To report an IP concern, email legal@life1game.com with the work, URL, and contact details for prompt review.',
+          'Formula Chassis (CC BY 4.0): Derived from "Formula F226" by CarlosCG31 (https://sketchfab.com/3d-models/formula-f226-a4dd03155ab64a6a9b7c677af189c1a1), modified and rigged for RACER (https://creativecommons.org/licenses/by/4.0/).',
+          'Music (CC BY 4.0): "Aerosol of my Love", "Floating Cities", "Equatorial Complex", "Ether Vox", "Nightdreams", "Chill Wave", and "Newer Wave" by Kevin MacLeod (incompetech.com).',
+          'Engine & Assets: Three.js (MIT), Rapier 3D (Apache-2.0), Poly Haven & Kenney (CC0), and pmndrs/racing-game SFX (MIT).',
         ],
       },
     ],
@@ -351,7 +246,7 @@ export const LEGAL_DOCS = {
       {
         heading: 'Essential Storage Only',
         paragraphs: [
-          'We only store essential preferences (cookie choice, km/h or mph unit, bug reports, and optional RACER local account). Zero advertising or cross-site tracking cookies are used.',
+          'We only store essential preferences (cookie notice choice, km/h or mph unit, bug reports, and optional local RACER driver account). Zero advertising or cross-site tracking cookies are used.',
         ],
       },
     ],
