@@ -1,0 +1,91 @@
+name: RACER AI service checks
+run-name: ${{ inputs.test_alert && 'RACER AI notification test (simulated failure)' || 'RACER AI public game and multiplayer' }}
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Send a clearly labelled test failure after the real checks pass
+        required: false
+        default: false
+        type: boolean
+
+permissions: {}
+concurrency:
+  group: racer-ai-health
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check release, database, support and private racing availability
+        shell: python
+        run: |
+          import concurrent.futures, json, re, time
+          from urllib.parse import urljoin, urlsplit
+          from urllib.request import build_opener, HTTPRedirectHandler, Request
+
+          class RejectRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          def read(base, path, limit=65536):
+              url = urljoin(base, path)
+              if urlsplit(url).netloc != urlsplit(base).netloc or not url.startswith("https://"):
+                  raise ValueError("unexpected target")
+              req = Request(url, headers={"User-Agent":"RacerReleaseCheck/1", "Cache-Control":"no-cache"})
+              with build_opener(RejectRedirect).open(req, timeout=12) as res:
+                  if res.status != 200:
+                      raise ValueError("HTTP status")
+                  return res.read(limit), res.headers.get_content_type()
+
+          def page(base, path):
+              doc, kind = read(base, path)
+              if kind != "text/html" or b"RACER AI" not in doc:
+                  return False
+              asset = re.search(rb'<script[^>]+src="((?:\.)?/assets/index-[a-zA-Z0-9_-]+\.js)"', doc)
+              if not asset:
+                  return False
+              data, media = read(base, asset[1].decode(), 2048)
+              return media in ("text/javascript","application/javascript") and len(data)==2048 and not data.lstrip().startswith(b"<")
+
+          def api(base, path, expected):
+              data, kind = read(base, path)
+              if kind != "application/json":
+                  return False
+              d = json.loads(data)
+              return d.get("ok") is True and all(type(d.get(k)) is type(v) and d[k]==v for k,v in expected.items())
+
+          website = "https://nourkhawajah.com"
+          game = "https://play.nourkhawajah.com"
+          checks = {
+              "Homepage": lambda: page(website, "/"),
+              "Multiplayer page": lambda: page(game, "/?view=multiplayer"),
+              "Database": lambda: api(game, "/api/health", {"service":"racer-ai"}),
+              "Race server": lambda: api(game, "/api/v1/mp/config", {"available":True, "maxPlayers":8}),
+              "Support": lambda: api(website, "/api/support/health", {"service":"racer-support", "accepting":True})
+          }
+          def probe(name):
+              for pause in (0, 10, 25):
+                  time.sleep(pause)
+                  try:
+                      if checks[name]():
+                          print("PASS", name)
+                          return True
+                      detail = "unexpected response"
+                  except Exception as error:
+                      detail = type(error).__name__
+              print("::error::" + name + " failed three checks (" + detail + ")")
+              return False
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              passed = list(pool.map(probe, checks))
+          if not all(passed):
+              raise SystemExit(1)
+      - name: Test alert only, all live checks passed
+        if: ${{ inputs.test_alert == true }}
+        run: |
+          echo "::error::RACER AI test alert. All live checks passed. This failure verifies the notification route."
+          exit 1
