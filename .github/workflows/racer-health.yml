@@ -65,11 +65,12 @@ jobs:
               "Homepage": lambda: page(website, "/"),
               "Multiplayer page": lambda: page(game, "/?view=multiplayer"),
               "Database": lambda: api(game, "/api/health", {"service":"racer-ai"}),
+              "Daily recovery snapshot": lambda: api(game, "/api/health", {"backup":"ready"}),
               "Race server": lambda: api(game, "/api/v1/mp/config", {"available":True, "maxPlayers":8}),
               "Support": lambda: api(website, "/api/support/health", {"service":"racer-support", "accepting":True})
           }
           def probe(name):
-              for pause in (0, 10, 25):
+              for pause in (0, 15, 50):
                   time.sleep(pause)
                   try:
                       if checks[name]():
@@ -80,7 +81,7 @@ jobs:
                       detail = type(error).__name__
               print("::error::" + name + " failed three checks (" + detail + ")")
               return False
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
               passed = list(pool.map(probe, checks))
           if not all(passed):
               raise SystemExit(1)
