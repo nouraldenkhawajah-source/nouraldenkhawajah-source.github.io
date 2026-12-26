@@ -2,7 +2,7 @@ name: RACER AI service checks
 run-name: ${{ inputs.test_alert && 'RACER AI notification test (simulated failure)' || 'RACER AI public game and multiplayer' }}
 on:
   schedule:
-    - cron: '37 * * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       test_alert:
@@ -24,6 +24,7 @@ jobs:
       - name: Check release, database, support and private racing availability
         shell: python
         run: |
+          from datetime import datetime, timezone
           import concurrent.futures, json, re, time
           from urllib.parse import urljoin, urlsplit
           from urllib.request import build_opener, HTTPRedirectHandler, Request
@@ -61,12 +62,50 @@ jobs:
 
           website = "https://nourkhawajah.com"
           game = "https://play.nourkhawajah.com"
+
+          def current_backup():
+              today = datetime.now(timezone.utc).date().isoformat()
+              data = json.loads(read(game,"/api/health")[0])
+              if not data.get("desktopVersion"):
+                  return data.get("backup")=="ready" and json.loads(read(game,"/downloads/releases.json")[0])["version"]=="2.1.0"
+              return data.get("backup")=="ready" and data.get("backupDay")==today
+
+          def packages():
+              raw, kind = read(website,"/downloads/releases.json")
+              data = json.loads(raw)
+              if kind != "application/json" or not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+",data["version"]):
+                  return False
+              if data["version"]!="2.1.0" and not api(website, "/api/health", {"desktopVersion":data["version"]}):
+                  return False
+              wanted = {"mac-arm64","mac-x64","windows-x64","linux-x64"}
+              for build in data["builds"]:
+                  ident = build["id"]
+                  wanted.remove(ident)
+                  linux = ident=="linux-x64"
+                  filename="RACER-AI-"+ident+(".tar.gz" if linux else ".zip")
+                  if build["file"]!=filename or not re.fullmatch("[a-f0-9]{64}",build["sha256"]) or build["bytes"]<1000000:
+                      return False
+                  url = website+"/downloads/"+filename
+                  req = Request(url,headers={"Range":"bytes=0-31","User-Agent":"RacerReleaseCheck/2"})
+                  with build_opener(RejectRedirect).open(req, timeout=15) as result:
+                      if result.status!=206 or result.headers.get("Content-Range")!="bytes 0-31/"+str(build["bytes"]):
+                          return False
+                      if data["version"]!="2.1.0" and result.headers.get("ETag")!='"'+build["sha256"]+'"':
+                          return False
+                      prefix = result.read(33)
+                      if len(prefix)!=32 or not prefix.startswith(bytes.fromhex("1f8b" if linux else "504b0304")):
+                          return False
+              return not wanted
+
           checks = {
               "Homepage": lambda: page(website, "/"),
               "Multiplayer page": lambda: page(game, "/?view=multiplayer"),
               "Database": lambda: api(game, "/api/health", {"service":"racer-ai"}),
-              "Daily recovery snapshot": lambda: api(game, "/api/health", {"backup":"ready"}),
-              "Race server": lambda: api(game, "/api/v1/mp/config", {"available":True, "maxPlayers":8}),
+              "Current UTC recovery snapshot": current_backup,
+              "Four desktop packages and resuming downloads": packages,
+              "WWW homepage": lambda: page("https://www.nourkhawajah.com", "/"),
+              "Anonymous driver session": lambda: api(game, "/api/v1/auth/me", {"user":None}),
+              "Race server": lambda: api(game, "/api/v1/mp/config", {"available":True, "maxPlayers":8, "collisions":True}),
               "Support": lambda: api(website, "/api/support/health", {"service":"racer-support", "accepting":True})
           }
           def probe(name):
@@ -81,7 +120,7 @@ jobs:
                       detail = type(error).__name__
               print("::error::" + name + " failed three checks (" + detail + ")")
               return False
-          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
               passed = list(pool.map(probe, checks))
           if not all(passed):
               raise SystemExit(1)
