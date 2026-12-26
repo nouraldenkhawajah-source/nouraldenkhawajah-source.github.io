@@ -65,17 +65,14 @@ jobs:
 
           def current_backup():
               today = datetime.now(timezone.utc).date().isoformat()
-              data = json.loads(read(game,"/api/health")[0])
-              if not data.get("desktopVersion"):
-                  return data.get("backup")=="ready" and json.loads(read(game,"/downloads/releases.json")[0])["version"]=="2.1.0"
-              return data.get("backup")=="ready" and data.get("backupDay")==today
+              return api(game, "/api/health", {"backup":"ready","backupDay":today})
 
           def packages():
               raw, kind = read(website,"/downloads/releases.json")
               data = json.loads(raw)
               if kind != "application/json" or not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+",data["version"]):
                   return False
-              if data["version"]!="2.1.0" and not api(website, "/api/health", {"desktopVersion":data["version"]}):
+              if not api(website, "/api/health", {"desktopVersion":data["version"]}):
                   return False
               wanted = {"mac-arm64","mac-x64","windows-x64","linux-x64"}
               for build in data["builds"]:
@@ -90,7 +87,7 @@ jobs:
                   with build_opener(RejectRedirect).open(req, timeout=15) as result:
                       if result.status!=206 or result.headers.get("Content-Range")!="bytes 0-31/"+str(build["bytes"]):
                           return False
-                      if data["version"]!="2.1.0" and result.headers.get("ETag")!='"'+build["sha256"]+'"':
+                      if result.headers.get("ETag")!='"'+build["sha256"]+'"':
                           return False
                       prefix = result.read(33)
                       if len(prefix)!=32 or not prefix.startswith(bytes.fromhex("1f8b" if linux else "504b0304")):
