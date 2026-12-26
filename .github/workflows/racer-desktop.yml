@@ -39,7 +39,7 @@ jobs:
           file="RACER-AI-"+target+(".zip" if mac or win else ".tar.gz")
           url="https://nourkhawajah.com/downloads/"
           def download():
-              with urllib.request.urlopen(url+file,timeout=140) as response, open(file,'wb') as out:
+              with urllib.request.urlopen(urllib.request.Request(url+file,headers={'User-Agent':'RacerReleaseCheck/2','Accept-Encoding':'identity'}),timeout=140) as response, open(file,'wb') as out:
                   assert response.status==200 and response.url==url+file
                   shutil.copyfileobj(response,out)
               with open(file,'rb') as src:
