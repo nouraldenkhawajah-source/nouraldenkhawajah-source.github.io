@@ -11,16 +11,16 @@ jobs:
         include:
           - os: macos-15
             id: mac-arm64
-            sha: '4c4d705d66f32061d56737239f2ea4872af1f94e49c40ac8f1cc3756351282e7'
+            sha: '94cb3cda8341f55c83fad79253b316ae291b5be6017feebeb0c9288d3aedc0f6'
           - os: macos-15-intel
             id: mac-x64
-            sha: '0312523ac1c5d6219363cab9fb001ff901a4c635053393145d85c6e36bef81af'
+            sha: '302a46ec2227e4a6b07c3a7153b06f40ee265760bd79106484ac4cde54e4a900'
           - os: windows-2025
             id: windows-x64
-            sha: '87ffe79096096cb03062327191d2873879c52919ff7159482cb67b421c7bd1bd'
+            sha: 'c99cce24fc6173b7fa2d491ad714a04aae1b6531fd1870f0daa39cbc4a1a5049'
           - os: ubuntu-24.04
             id: linux-x64
-            sha: 'dc41377c452d9214245339665540af1b82e4d408fcf45b11ed04746c61d31819'
+            sha: '1f994df7241c40e0669d69229976f661fb11a0efaec59295eda96244eaae1066'
     runs-on: ${{ matrix.os }}
     steps:
       - name: Verify native archive and restart its offline service
@@ -28,7 +28,7 @@ jobs:
         env:
           ARCHIVE_HASH: ${{ matrix.sha }}
           BUILD_ID: ${{ matrix.id }}
-          RELEASE: '2.2.0'
+          RELEASE: '2.2.1'
         run: |
           import os, sys, json, hashlib, subprocess, time, urllib.request, tempfile, shutil
           from pathlib import Path
